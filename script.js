@@ -10,7 +10,7 @@ let espacioLider = document.querySelector('#popular')
 
 function verificarPeliculas() {
     if (listaPeliculas.length == 0) {
-        espacioPeliculas.textContent = '"No hay peliculas en la lista"'
+        espacioPeliculas.textContent = '"No hay películas en la lista"'
     }
 
 }
