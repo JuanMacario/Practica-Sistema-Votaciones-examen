@@ -93,6 +93,7 @@ botonFormulario.addEventListener('click', (event) => {
         listaPeliculas.push(espacioTemporal)
         espacioTemporal = []
         elaborarCajas()
+        verificarPopular()
     }
     formularioAgregar.value = ''
 })
