@@ -48,8 +48,8 @@ function elaborarCajas() {
 
         botonVotar.addEventListener('click', (event) => {
             elemento[2] = elemento[2] + 1
+            parrafo.textContent = `votos: ${elemento[2]}`
             verificarPopular()
-            elaborarCajas()
         })
 
         let botonEliminar = document.createElement('button')
