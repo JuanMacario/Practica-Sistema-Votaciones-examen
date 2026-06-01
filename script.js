@@ -4,7 +4,6 @@ let espacioTemporal = []
 let contadoID = listaPeliculas.length
 
 let formularioAgregar = document.querySelector('#peliculaAgregar')
-let espacioFormularo = document.querySelector('.agregarPelicula')
 let botonFormulario = document.querySelector('#botonAgregar')
 let espacioPeliculas = document.querySelector('#agregarPeliculas')
 let espacioLider = document.querySelector('#popular')
@@ -72,8 +71,23 @@ function elaborarCajas() {
     })
 }
 
+function limpieza(texto) {
+    let limpio = ''
+    for (let i = 0; i < texto.length; i++) {
+        if (texto.at(i) != ' ') {
+            limpio = limpio + texto.at(i)
+        }
+    }
+
+    if (limpio.length > 0) {
+        return true
+    } else {
+        return false
+    }
+}
+
 botonFormulario.addEventListener('click', (event) => {
-    if (formularioAgregar.value != ' ' && formularioAgregar.value != '') {
+    if (limpieza(formularioAgregar.value)) {
         contadoID++
         espacioTemporal.push(contadoID, formularioAgregar.value, 0)
         listaPeliculas.push(espacioTemporal)
