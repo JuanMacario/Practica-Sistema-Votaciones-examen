@@ -10,18 +10,22 @@ body {
     align-items: center;
     padding: 5rem;
     font-family: Arial, Helvetica, sans-serif;
+    min-height: 90Vh;
+    overflow: hidden;
+    background: linear-gradient(to top, rgb(5, 4, 59) 40%, rgb(2, 2, 136) 100%);
 }
 
 .contenedorPrincipal {
     width: 90rem;
     height: auto;
     min-height: 45rem;
-    border: 0.1rem black solid;
     align-self: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 2rem;
+    padding: 5rem;
+    background-color: rgba(125, 124, 124, 0.611);
+    border-radius: 2rem;
 }
 
 .seccionTitulo {
@@ -34,8 +38,8 @@ body {
 }
 
 .seccionTitulo p {
-    font-size: 3rem;
-    color: rgb(116, 116, 116);
+    font-size: 2rem;
+    color: rgb(179, 179, 179);
 }
 
 .seccionFormulario {
@@ -50,12 +54,12 @@ body {
 .seccionPeliculaPopular {
     margin-top: 3rem;
     font-size: 4rem;
-    width: 80rem;
+    width: 85rem;
     height: 3rem;
     text-align: start;
     display: flex;
     align-items: center;
-    padding: 1rem 3rem;
+    padding: 1rem 0rem;
 }
 
 .agregarPelicula {
@@ -64,17 +68,20 @@ body {
     margin-top: 2rem;
     display: flex;
     justify-content: space-evenly;
+    border-radius: 1rem;
 }
 
 .inputAgregar {
     height: 3rem;
     width: 50rem;
     padding: 0rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
 }
 
 #botonAgregar {
     padding: 0.5rem;
-    background-color: aqua;
+    background-color: rgb(142, 93, 240);
     border-radius: 0.5rem;
 }
 
@@ -86,34 +93,32 @@ body {
 .seccionVisual {
     width: 85rem;
     height: auto;
-    min-height: 35rem;
-    max-height: 55rem;
+    min-height: 20rem;
+    max-height: 50rem;
     overflow-x: hidden;
     overflow-y: auto;
-    border: 0.1rem black solid;
-}
-
-.seccionVisual {
     display: flex;
     flex-direction: column;
     gap: 1rem;
     align-items: center;
     padding: 1.5rem 0.5rem;
-
     font-size: 3rem;
     color: rgb(155, 154, 154);
 }
 
+
 .pelicula {
     width: 95%;
     color: black;
-    border: 0.1rem black solid;
     font-size: 2.5rem;
     padding: 1rem 1.5rem;
     padding-right: 0rem;
     text-align: start;
     display: flex;
     justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.635);
+    border: none;
+    border-radius: 0.5rem;
 }
 
 .acciones {

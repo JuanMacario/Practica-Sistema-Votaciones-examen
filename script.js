@@ -1,29 +1,36 @@
-let listaPeliculas = []
+let listaPeliculas = [[1, 'pelicula 1', 2], [2, 'pelicula 2', 5], [3, 'pelicula 3', 3]]
 let espacioTemporal = []
-let contadoID = 0
+let contadoID = listaPeliculas.length
 
 let formularioAgregar = document.querySelector('#peliculaAgregar')
+let espacioFormularo = document.querySelector('.agregarPelicula')
 let botonFormulario = document.querySelector('#botonAgregar')
-let espacioPelicular = document.querySelector('#agregarPeliculas')
+let espacioPeliculas = document.querySelector('#agregarPeliculas')
 let espacioLider = document.querySelector('#popular')
 
 function verificarPeliculas() {
     if (listaPeliculas.length == 0) {
-        espacioPelicular.textContent = '"No hay peliculas en la lista"'
+        espacioPeliculas.textContent = '"No hay peliculas en la lista"'
     }
 
 }
 
 function verificarPopular() {
-    let copia = [...listaPeliculas]
 
-    copia.sort((a, b) => b[2] - a[2])
+    if (listaPeliculas.length > 0) {
+        let copia = [...listaPeliculas]
 
-    espacioLider.textContent = copia[0][1]
+        copia.sort((a, b) => b[2] - a[2])
+
+        espacioLider.textContent = `${copia[0][1]} (${copia[0][2]} votos)`
+    } else {
+        espacioLider.textContent = 'Ninguna'
+    }
+
 }
 
 function elaborarCajas() {
-    espacioPelicular.innerHTML = ''
+    espacioPeliculas.innerHTML = ''
     listaPeliculas.forEach(elemento => {
         let span = document.createElement('span')
         span.classList.add('pelicula')
@@ -54,12 +61,13 @@ function elaborarCajas() {
             listaPeliculas.splice(indice, 1)
             span.remove()
             verificarPeliculas()
+            verificarPopular()
         })
         span2.append(parrafo)
         span2.append(botonVotar)
         span2.append(botonEliminar)
         span.append(span2)
-        espacioPelicular.append(span)
+        espacioPeliculas.append(span)
     })
 }
 
@@ -77,6 +85,6 @@ botonFormulario.addEventListener('click', (event) => {
 
 if (listaPeliculas.length > 0) {
     elaborarCajas()
-    verificarPopular()
 }
 verificarPeliculas()
+verificarPopular()
