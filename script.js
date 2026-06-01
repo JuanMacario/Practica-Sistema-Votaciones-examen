@@ -1,4 +1,5 @@
-let listaPeliculas = [[1, 'pelicula 1', 2], [2, 'pelicula 2', 5], [3, 'pelicula 3', 3]]
+let listaPeliculas = []
+// [1, 'pelicula 1', 2], [2, 'pelicula 2', 5], [3, 'pelicula 3', 3]
 let espacioTemporal = []
 let contadoID = listaPeliculas.length
 
@@ -78,8 +79,8 @@ botonFormulario.addEventListener('click', (event) => {
         listaPeliculas.push(espacioTemporal)
         espacioTemporal = []
         elaborarCajas()
-        formularioAgregar.value = ''
     }
+    formularioAgregar.value = ''
 })
 
 
