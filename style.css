@@ -101,5 +101,33 @@ body {
     border: 0.1rem black solid;
     font-size: 2.5rem;
     padding: 1rem 1.5rem;
+    padding-right: 0rem;
     text-align: start;
+    display: flex;
+    justify-content: space-between;
+}
+
+.acciones {
+    width: 30rem;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.acciones p {
+    font-size: 2.5rem;
+    color: rgb(116, 116, 116);
+}
+
+.votar {
+    font-size: 2rem;
+    background-color: rgb(13, 230, 49);
+    padding: 0rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.eliminar {
+    font-size: 2rem;
+    background-color: red;
+    padding: 0rem 1rem;
+    border-radius: 0.5rem;
 }
