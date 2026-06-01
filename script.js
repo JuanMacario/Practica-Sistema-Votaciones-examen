@@ -5,6 +5,22 @@ let contadoID = 0
 let formularioAgregar = document.querySelector('#peliculaAgregar')
 let botonFormulario = document.querySelector('#botonAgregar')
 let espacioPelicular = document.querySelector('#agregarPeliculas')
+let espacioLider = document.querySelector('#popular')
+
+function verificarPeliculas() {
+    if (listaPeliculas.length == 0) {
+        espacioPelicular.textContent = '"No hay peliculas en la lista"'
+    }
+
+}
+
+function verificarPopular() {
+    let copia = [...listaPeliculas]
+
+    copia.sort((a, b) => b[2] - a[2])
+
+    espacioLider.textContent = copia[0][1]
+}
 
 function elaborarCajas() {
     espacioPelicular.innerHTML = ''
@@ -25,6 +41,7 @@ function elaborarCajas() {
 
         botonVotar.addEventListener('click', (event) => {
             elemento[2] = elemento[2] + 1
+            verificarPopular()
             elaborarCajas()
         })
 
@@ -36,6 +53,7 @@ function elaborarCajas() {
             let indice = listaPeliculas.findIndex(element => element[0] == elemento[0])
             listaPeliculas.splice(indice, 1)
             span.remove()
+            verificarPeliculas()
         })
         span2.append(parrafo)
         span2.append(botonVotar)
@@ -55,3 +73,10 @@ botonFormulario.addEventListener('click', (event) => {
         formularioAgregar.value = ''
     }
 })
+
+
+if (listaPeliculas.length > 0) {
+    elaborarCajas()
+    verificarPopular()
+}
+verificarPeliculas()

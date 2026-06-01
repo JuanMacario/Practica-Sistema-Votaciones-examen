@@ -78,6 +78,11 @@ body {
     border-radius: 0.5rem;
 }
 
+#popular {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
 .seccionVisual {
     width: 85rem;
     height: auto;
@@ -94,10 +99,14 @@ body {
     gap: 1rem;
     align-items: center;
     padding: 1.5rem 0.5rem;
+
+    font-size: 3rem;
+    color: rgb(155, 154, 154);
 }
 
 .pelicula {
     width: 95%;
+    color: black;
     border: 0.1rem black solid;
     font-size: 2.5rem;
     padding: 1rem 1.5rem;
