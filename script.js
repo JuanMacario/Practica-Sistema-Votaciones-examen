@@ -3,8 +3,8 @@ let listaPeliculas = []
 let espacioTemporal = []
 let contadoID = listaPeliculas.length
 
-let formularioAgregar = document.querySelector('#peliculaAgregar')
-let botonFormulario = document.querySelector('#botonAgregar')
+let formularioPeliculas = document.querySelector('#formularioPeliculas')
+let inputFormulario = document.querySelector('#peliculaAgregar')
 let espacioPeliculas = document.querySelector('#agregarPeliculas')
 let espacioLider = document.querySelector('#popular')
 
@@ -20,9 +20,9 @@ function verificarPopular() {
     if (listaPeliculas.length > 0) {
         let copia = [...listaPeliculas]
 
-        copia.sort((a, b) => b[2] - a[2])
+        copia.sort((a, b) => b.votos - a.votos)
 
-        espacioLider.textContent = `${copia[0][1]} (${copia[0][2]} votos)`
+        espacioLider.textContent = `${copia[0].nombrePeli} (${copia[0].votos} votos)`
     } else {
         espacioLider.textContent = 'Ninguna'
     }
@@ -34,21 +34,21 @@ function elaborarCajas() {
     listaPeliculas.forEach(elemento => {
         let span = document.createElement('span')
         span.classList.add('pelicula')
-        span.textContent = elemento[1]
+        span.textContent = elemento.nombrePeli
 
         let span2 = document.createElement('span')
         span2.classList.add('acciones')
 
         let parrafo = document.createElement('p')
-        parrafo.textContent = `votos: ${elemento[2]}`
+        parrafo.textContent = `votos: ${elemento.votos}`
 
         let botonVotar = document.createElement('button')
         botonVotar.classList.add('votar')
         botonVotar.textContent = 'Votar'
 
         botonVotar.addEventListener('click', (event) => {
-            elemento[2] = elemento[2] + 1
-            parrafo.textContent = `votos: ${elemento[2]}`
+            elemento.votos = elemento.votos + 1
+            parrafo.textContent = `votos: ${elemento.votos}`
             verificarPopular()
         })
 
@@ -57,7 +57,7 @@ function elaborarCajas() {
         botonEliminar.textContent = 'Eliminar'
 
         botonEliminar.addEventListener('click', (event) => {
-            let indice = listaPeliculas.findIndex(element => element[0] == elemento[0])
+            let indice = listaPeliculas.findIndex(element => element.id == elemento.id)
             listaPeliculas.splice(indice, 1)
             span.remove()
             verificarPeliculas()
@@ -71,31 +71,22 @@ function elaborarCajas() {
     })
 }
 
-function limpieza(texto) {
-    let limpio = ''
-    for (let i = 0; i < texto.length; i++) {
-        if (texto.at(i) != ' ') {
-            limpio = limpio + texto.at(i)
-        }
-    }
-
-    if (limpio.length > 0) {
-        return true
-    } else {
-        return false
-    }
-}
-
-botonFormulario.addEventListener('click', (event) => {
-    if (limpieza(formularioAgregar.value)) {
+formularioPeliculas.addEventListener('submit', (event) => {
+    event.preventDefault()
+    let texto = inputFormulario.value.trim()
+    if (texto.length != 0) {
         contadoID++
-        espacioTemporal.push(contadoID, formularioAgregar.value, 0)
+        espacioTemporal = {
+            id: contadoID,
+            nombrePeli: inputFormulario.value,
+            votos: 0
+        }
         listaPeliculas.push(espacioTemporal)
         espacioTemporal = []
         elaborarCajas()
         verificarPopular()
     }
-    formularioAgregar.value = ''
+    inputFormulario.value = ''
 })
 
 
